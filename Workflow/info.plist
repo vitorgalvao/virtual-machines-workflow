@@ -1509,7 +1509,7 @@ function run(argv) {
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>tart create "${orig_vm}" --disk-size "${new_disk_size}" --from-ipsw "${ipsw}" &amp;&gt; /dev/null
+				<string>tart create "${orig_vm}" --disk-size "${new_disk_size}" --from-ipsw "${ipsw}" &gt; /dev/null
 echo -n "${?}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
