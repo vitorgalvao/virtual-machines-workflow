@@ -98,6 +98,19 @@
 				<false/>
 			</dict>
 		</array>
+		<key>115F0564-EBF0-475F-BFDC-D7C3A6A2D5D9</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>9D1FC6C1-2100-4A39-ADF3-8476D229A5D9</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>12E50B4D-7A5A-415E-A5E5-4D23653D1638</key>
 		<array>
 			<dict>
@@ -193,7 +206,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>9D1FC6C1-2100-4A39-ADF3-8476D229A5D9</string>
+				<string>115F0564-EBF0-475F-BFDC-D7C3A6A2D5D9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -583,7 +596,7 @@
 				<key>modifiers</key>
 				<integer>1048576</integer>
 				<key>modifiersubtext</key>
-				<string>Start {query} After Creating</string>
+				<string>Do Not Start {query} After Creating</string>
 				<key>vitoclose</key>
 				<false/>
 			</dict>
@@ -1469,8 +1482,6 @@ function run(argv) {
 				<dict>
 					<key>orig_vm</key>
 					<string>{query}</string>
-					<key>restart</key>
-					<string>true</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -1599,6 +1610,19 @@ echo -n "${?}"</string>
 		<dict>
 			<key>config</key>
 			<dict>
+				<key>seconds</key>
+				<string>2</string>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.delay</string>
+			<key>uid</key>
+			<string>115F0564-EBF0-475F-BFDC-D7C3A6A2D5D9</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
 				<key>conditions</key>
 				<array>
 					<dict>
@@ -1611,7 +1635,7 @@ echo -n "${?}"</string>
 						<key>matchstring</key>
 						<string></string>
 						<key>outputlabel</key>
-						<string>Restart VM</string>
+						<string>Start VM</string>
 						<key>uid</key>
 						<string>A2BFDBCD-7006-44FD-88B9-14695FF37D99</string>
 					</dict>
@@ -1656,6 +1680,8 @@ echo -n "${?}"</string>
 				<dict>
 					<key>orig_vm</key>
 					<string>{query}</string>
+					<key>restart</key>
+					<string>true</string>
 				</dict>
 			</dict>
 			<key>type</key>
@@ -1746,6 +1772,11 @@ Install [`tart`](https://github.com/cirruslabs/tart) with `brew install cirrusla
 
 ![Universal Action to install IPSW](images/about/ipsw.png)
 
+![Naming the virtual machine](images/about/installname.png)
+
+* &lt;kbd&gt;↩&lt;/kbd&gt; Install and run virtual machine.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Install but do not run.
+
 ## Usage
 
 Search installed virtual machines via the `tart` keyword. List VMs ignored from the main list with the `itart` keyword.
@@ -1796,6 +1827,15 @@ Search installed virtual machines via the `tart` keyword. List VMs ignored from 
 			<real>950</real>
 			<key>ypos</key>
 			<real>215</real>
+		</dict>
+		<key>115F0564-EBF0-475F-BFDC-D7C3A6A2D5D9</key>
+		<dict>
+			<key>note</key>
+			<string>Wait, as starting the VM too soon after creation may fail</string>
+			<key>xpos</key>
+			<real>1735</real>
+			<key>ypos</key>
+			<real>1150</real>
 		</dict>
 		<key>12E50B4D-7A5A-415E-A5E5-4D23653D1638</key>
 		<dict>
@@ -1866,7 +1906,7 @@ Search installed virtual machines via the `tart` keyword. List VMs ignored from 
 		<key>3E5CB7D7-29DB-4FED-8D44-CC408639275F</key>
 		<dict>
 			<key>xpos</key>
-			<real>1660</real>
+			<real>1655</real>
 			<key>ypos</key>
 			<real>1150</real>
 		</dict>
@@ -1929,7 +1969,7 @@ Search installed virtual machines via the `tart` keyword. List VMs ignored from 
 		<key>7F8764F7-D18B-4A41-88E8-9E2D9C46A7C8</key>
 		<dict>
 			<key>xpos</key>
-			<real>735</real>
+			<real>775</real>
 			<key>ypos</key>
 			<real>1150</real>
 		</dict>
@@ -1966,7 +2006,7 @@ Search installed virtual machines via the `tart` keyword. List VMs ignored from 
 		<key>9D1FC6C1-2100-4A39-ADF3-8476D229A5D9</key>
 		<dict>
 			<key>xpos</key>
-			<real>1735</real>
+			<real>1815</real>
 			<key>ypos</key>
 			<real>1150</real>
 		</dict>
