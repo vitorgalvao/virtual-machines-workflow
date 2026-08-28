@@ -726,7 +726,7 @@
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>tart run --capture-system-keys "${1}"</string>
+				<string>/bin/zsh -lc 'exec tart run --capture-system-keys "$1"' -- "${1}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -927,11 +927,11 @@
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>readonly tmp_vm="${1} Perishable-$(uuidgen)"
+				<string>/bin/zsh -lc 'tmp_vm="$1 Perishable-$(uuidgen)"
 
-tart clone "${1}" "${tmp_vm}"
-tart run --capture-system-keys "${tmp_vm}"
-tart delete "${tmp_vm}"</string>
+tart clone "$1" "$tmp_vm"
+tart run --capture-system-keys "$tmp_vm"
+tart delete "$tmp_vm"' -- "${1}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -1147,7 +1147,7 @@ tart delete "${tmp_vm}"</string>
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>tart clone "${orig_vm}" "${1}"</string>
+				<string>/bin/zsh -lc 'exec tart clone "$1" "$2"' -- "${orig_vm}" "${1}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -1268,7 +1268,7 @@ tart delete "${tmp_vm}"</string>
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>tart delete "${1}"</string>
+				<string>/bin/zsh -lc 'exec tart delete "$1"' -- "${1}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -1520,8 +1520,8 @@ function run(argv) {
 				<key>escaping</key>
 				<integer>102</integer>
 				<key>script</key>
-				<string>tart create "${orig_vm}" --disk-size "${new_disk_size}" --from-ipsw "${ipsw}" &gt; /dev/null
-echo -n "${?}"</string>
+				<string>/bin/zsh -lc 'tart create "$1" --disk-size "$2" --from-ipsw "$3" &gt; /dev/null
+echo -n "$?"' -- "${orig_vm}" "${new_disk_size}" "${ipsw}"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>

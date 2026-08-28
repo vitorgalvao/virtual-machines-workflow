@@ -5,8 +5,8 @@ function runCommandJSON(...arguments) {
   const task = $.NSTask.alloc.init
   const stdout = $.NSPipe.pipe
 
-  task.executableURL = $.NSURL.fileURLWithPath("/usr/bin/env")
-  task.arguments = arguments
+  task.executableURL = $.NSURL.fileURLWithPath("/bin/zsh")
+  task.arguments = ["-lc", "exec tart list --format json"]
   task.standardOutput = stdout
   task.launchAndReturnError(false)
 
